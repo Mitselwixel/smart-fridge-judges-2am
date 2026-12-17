@@ -1,3 +1,5 @@
+"""Write the smart fridge's 2 AM family group-chat line to entry.txt."""
+
 import os
 
 TEXT = (
@@ -8,6 +10,8 @@ TEXT = (
 
 
 def main():
+    # Gate guard: one sentence, inside the 180-character cap.
+    assert 1 <= len(TEXT) <= 180 and TEXT.endswith(".")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "entry.txt")
